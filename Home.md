@@ -1,6 +1,6 @@
 
-[![UNLP](https://cloud.githubusercontent.com/assets/11927172/24114631/b0cb926c-0d7f-11e7-860b-87676947fd27.png)
-](http://ri.uner.edu.ar/)
+[![UNLP](https://user-images.githubusercontent.com/11927172/42326514-bf567476-803f-11e8-8540-61086c3d679c.png)
+](http://sedici.unlp.edu.ar/)
 
 SEDICI es el Repositorio Institucional de la Universidad Nacional de La Plata (UNLP), creado con el fin de reunir, preservar y difundir en acceso abierto el material científico e institucional producido por cada una de las unidades académicas, incrementando así su accesibilidad y visibilidad.
 
