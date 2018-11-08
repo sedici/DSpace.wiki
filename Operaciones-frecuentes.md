@@ -780,7 +780,31 @@ Como se registran todos los accesos es necesario correr los siguientes comandos 
 
 Realizar las modificiaciones necesarias en [statistics.xsl](https://github.com/sedici/DSpace/blob/master/dspace/modules/xmlui-mirage2/src/main/webapp/themes/Mirage2/xsl/core/statistics.xsl)
 
+### Reindexar el core statistics
 
+Existen algunas situaciones en las que sería necesario reindexar todos los datos del core 'statistics' (p.e. cuando cambia el schema.xml y se configura un field como [docValues](https://lucene.apache.org/solr/guide/6_6/docvalues.html)). Para realizar esto, DSpace dispone de un comando espacífico:
+```
+./dspace solr-reindex-statistics -k
+```
+Esta herramienta exporta archivos csv correspondientes a los accesos mensuales de registros estadísticos, los cuales posteriormente serán importados nuevamente en el core para causar su "reindexación". Mientras este proceso se está realizando, los registros estadísticos que se van produciendo son registrados en un core temporal creado para tal fin. Al finalizar la reindexación, los registros mencionados anteriormente también estarán incluidos en el core reindexado.
+
+Indicando el parámetro `-k`, todos los csv's que fueron exportados serán guardados en el directorio "install/solr-export". Caso contrario, son eliminados.
+
+*Importante*: Tener en cuenta que esta proceso puede llegar a durar varias horas, por lo que si se ejecuta en un servidor, es recomendable dejar corriendo el comando en [modo screen](https://www.tecmint.com/screen-command-examples-to-manage-linux-terminals/) de tal forma que la ejecución siga corriendo aunque nosotros nos desconectemos del servidor.
+
+#### Problemas si el servidor Solr no se encuentra localmente, es decir, es remoto
+
+Durante la reindexación se crea un *core temporal* llamado **statistics-temp**, el cual garantiza que todos los registros de acceso nuevos producidos durante la reindexación no se pierdan. Para crear este core, la tarea de reindexación le dice a Solr (especificamente al componente [CoreAdmin](https://wiki.apache.org/solr/CoreAdmin)) que este core temporal tendrá como directorio de instancia o [instanceDir](https://wiki.apache.org/solr/CoreAdmin#CREATE) el directorio **$DSPACE_INSTALL_DIR/solr/statistics**, y como directorio [dataDir](https://lucene.apache.org/solr/guide/6_6/datadir-and-directoryfactory-in-solrconfig.html#specifying-a-location-for-index-data-with-the-code-datadir-code-parameter) el directorio **$DSPACE_INSTALL_DIR/temp/solr-data**. El problema es que estos directorio son "locales" al servidor donde la instancia de DSpace está ejecutando.
+
+Si la webapp Solr se encuentra corriendo en un servidor externo al servidor donde está ejecutando DSpace, entonces la tarea de reindexación va a fallar. Por lo tanto, es necesario hacer una especie de "engaño" a la tarea, y crear estos directorios en el servidor Solr antes de su ejecución.
+
+**En el servidor Solr**
+```bash
+#Crear un enlace simbólico al instanceDir del core 'statistics'
+ln -s $PATH_TO_SOLR_STATISTICS_INSTANCE_DIR $DSPACE_INSTALL_DIR/solr/statistics
+#Crea directorio vacío
+mkdir $DSPACE_INSTALL_DIR/temp/solr-data
+```
 
 ## Modificar la vista
 
