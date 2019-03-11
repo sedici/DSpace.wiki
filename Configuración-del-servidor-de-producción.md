@@ -105,6 +105,7 @@ service tomcat8 start
 #habilita al user dspace para controlar la ejecución del tomcat
 echo "dspace ALL= NOPASSWD:/etc/init.d/tomcat8 *" > /etc/sudoers.d/dspace
 ```
+Para ver la configuración de Tomcat más en detalle ver 
 #### 3. Instalación DSpace
 ```bash
 su dspace
