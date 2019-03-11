@@ -9,6 +9,7 @@
   * [Archivos de log](https://github.com/sedici/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#archivos-de-log)
 * [Tomcat web container](https://github.com/sedici/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#tomcat-web-container)
 * [Apache como proxy reverso](https://github.com/sedici/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#apache-como-proxy-reverso)
+* [Configurar SOLR para que sea accesible desde el proxy reverso](https://github.com/sedici/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n/_edit#configurar-solr-para-que-sea-accesible-desde-el-proxy-reverso)
 * [Base de datos](https://github.com/sedici/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#base-de-datos)
   * [Configurar database driver](https://github.com/sedici/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#configurar-database-driver)
   * [pgcrypto](https://github.com/sedici/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n#pgcrypto)
@@ -209,6 +210,25 @@ En un servidor de producción para aplicaciones DSpace, generalmente se utiliza 
 ![Apache como Proxy Reverso](https://cloud.githubusercontent.com/assets/6214284/24049728/aceeb8ca-0b0b-11e7-8433-c81b4eb902bf.png)
 
 Leer en la documentación de DSpace la sección [Using SSL on Apache HTTPD in front of Tomcat (running on ports 80 and 443)](https://wiki.duraspace.org/display/DSDOC6x/Installing+DSpace#InstallingDSpace-UsingSSLonApacheHTTPDinfrontofTomcat(runningonports80and443)).
+
+## Configurar SOLR para que sea accesible desde el proxy reverso
+
+Si se quiere que SOLR sea accesible desde una **red confiable** (por ejemplo, la red de máquinas que trabajan en el desarrollo y mantenimiento del repositorio), es necesario configurar SOLR adecuadamente.
+> Es **[!] importante [!]** tener en cuenta que hay que restringir el acceso a la ruta hacia SOLR (por ejemplo /solr) desde la configuración del proxy reverso (p.e. desde Apache HTTPD).
+
+### Modificar el archivo **web.xml** de la aplicación SOLR
+
+El frontend de SOLR en DSpace es una aplicación Servlet. Los servlets utilizan un archivo llamado [web.xml](https://cloud.google.com/appengine/docs/java/config/webxml) para determinar los mapeos de URL y las restricciones o filtros que se aplican a ellos. Esta aplicación tiene configurado el filtro [LocalHostRestrictionFilter.java](https://github.com/CICBA/DSpace/blob/master/dspace-solr/src/main/java/org/dspace/solr/filters/LocalHostRestrictionFilter.java#L34-L51) en la sección `<filter-mapping>`, que restringue el acceso a la misma desde cualquier IP que no sea local, esto se realiza en el archivo (ver archivo [dspace-solr/src/main/webapp/WEB-INF/web.xml](https://github.com/CICBA/DSpace/blob/master/dspace-solr/src/main/webapp/WEB-INF/web.xml#L86-L89)). 
+
+Para que el acceso externo funcione, hay que comentar este filtro desde la aplicación en el directorio de instalación (o si se quiere hacerlo de forma definitiva hay que modificar el **web.xml** en el proyecto `dspace-solr`):
+```xml
+<!--
+  <filter-mapping>
+      <filter-name>LocalHostRestrictionFilter</filter-name>
+      <url-pattern>/*</url-pattern>
+  </filter-mapping>
+-->
+```
 
 ## Base de datos
 
