@@ -4,6 +4,8 @@
 
 SEDICI es el Repositorio Institucional de la Universidad Nacional de La Plata (UNLP), creado con el fin de reunir, preservar y difundir en acceso abierto el material científico e institucional producido por cada una de las unidades académicas, incrementando así su accesibilidad y visibilidad.
 
+Un repositorio es una infraestructura web capaz de brindar un conjunto de servicios a una comunidad, destinados a recopilar, gestionar, difundir y preservar contenidos a través de una colección organizada y accesible en abierto que debe estar provista de facilidades que le permiten interoperar con otros repositorios similares. Además, en un repositorio se debe asegurar la interoperabilidad, es decir, la capacidad de sus sistemas y servicios para trabajar en conjunto intercambiando datos con otros de manera transparente.
+
 * [Arquitectura](https://github.com/sedici/DSpace/wiki/Arquitectura)
   * Introducción a dspace
   * Tecnología
