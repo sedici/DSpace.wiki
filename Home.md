@@ -53,7 +53,7 @@ Para leer más sobre las funcionalidades soportadas por DSpace, leerel capítulo
   * Deploy
 * Aplicaciones
   * [XMLUI](https://github.com/sedici/DSpace/wiki/XMLUI)
-    * [Mirage2](https://github.com/sedici/DSpace/wiki/Mirage2)
+    * [Mirage2](https://github.com/sedici/DSpace/wiki/Mirage%202)
   * [OAI](https://github.com/sedici/DSpace/wiki/OAI)
   * [Solr](https://github.com/sedici/DSpace/wiki/Solr)
   * Otras: JSPUI, Sword, Rest...
