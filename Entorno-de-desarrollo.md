@@ -80,7 +80,7 @@ psql -U postgres -h localhost dspace_repo -c "CREATE EXTENSION pgcrypto;"
 
 ## Mirage2
 
-Mirage2 es uno de los estilos visuales más modernos que ofrece el frontend de DSpace. Para instalarlo hay que seguir una serie de pasos.
+Mirage2 es uno de los estilos visuales más modernos que ofrece el frontend de DSpace 6. Para instalarlo hay que seguir una serie de pasos.
 
 #### Dependencias
 **Mirage 2** hace uso de dos importantes dependencias: [Node.js](https://nodejs.org/) y [Ruby](https://www.ruby-lang.org/). Esto se debe a que utiliza un conjunto de librerías que dependen de ellas para el desarrollo de este nuevo tema:
@@ -157,7 +157,7 @@ El directorio de instalación de DSpace contendrá todo el código de DSpace ya 
 ~$ cd [dspace-source]
 ~$ mkdir install
 ```
-#####Editar archivo de configuración
+##### Editar archivo de configuración
 
 Las configuraciones en DSpace 5 y 6 establecen sus configuraciones en archivos diferentes. En estos archivos se colocan todas las configuraciones propias de la instancia actual de DSpace, por ejemplo: los datos de conexión a la base de datos, la dirección donde levantaremos DSpace, la configuración del servidor de correo para enviar correos desde la aplicación, etc. 
 
@@ -185,7 +185,7 @@ Ahora se prosigue construir el instalador de DSpace. Simplemente se ejecutan los
 ~$ cd [dspace-source]
 ~$ mvn clean package 
 ```
-En caso de querer utilizar el tema Mirage2 (disponible para la versión 6 de DSpace) será necesario ejecutar mvn  con un conjunto de parámetros adicional:
+En caso de querer utilizar el tema Mirage2 (disponible solo para la versión 6 de DSpace) será necesario ejecutar mvn con un conjunto de parámetros adicional como vimos anteriormente:
 
 ```bash
 ~$ mvn clean package -Dmirage2.on=true -Dmirage2.deps.included=false -P mirage2_dev
