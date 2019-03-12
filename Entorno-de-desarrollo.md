@@ -63,7 +63,7 @@ Se crea un usuario en PostgreSQL que accederá a la base de datos de DSpace. En 
 #Enter it again:
 ```
 
-##### (2) Crear la BBDD
+##### Crear la BBDD
 
 Se crea la base de datos en PostgreSQL que usará DSpace. El dueño de la misma es _"dspace_user"_.
 ```bash
@@ -226,7 +226,7 @@ ant clean_backups
 Para hacer visible cualquier cambio realizado sobre el proyecto DSpace que vayamos realizando durante el desarrollo, es necesario recompilar el código.
 
 
-##### Importar metadatos a la registry
+#### Importar metadatos a la registry
 
 Algunos repositorios, como CIC-Digital, definen algunos metadatos que no vienen con los instalados por defecto por DSpace. Es por eso que es necesario importarlos luego de la instalación de la aplicación, y así evitar futuros errores en la aplicación. Para importarlos, hay que ejecutar lo siguiente:
 ``` bash
@@ -234,7 +234,7 @@ Algunos repositorios, como CIC-Digital, definen algunos metadatos que no vienen 
 ~$ ./dspace registry-loader -metadata ../config/registries/cic-types.xml
 ```
 
-##### Configurar Tomcat
+#### Configurar Tomcat
 
 Al instalar DSpace, hay que configurar Tomcat para que levante las aplicaciones (DSpace, xoai, Solr, sword, lni, etc). Añadir dichas configuraciones en _[tomcat]/conf/Catalina/localhost_; cada configuración debe ser un archivo XML independiente. Leer la [documentación relacionada](https://tomcat.apache.org/tomcat-8.0-doc/config/context.html#Defining_a_context) en Apache Tomcat para mas información.
 
@@ -254,7 +254,7 @@ P.e: para levantar SOLR
 
 El **_context_name_** corresponde a la ruta luego de la dirección del servidor. P.e. si el nombre de contexto es _xmlui_cic_, entonces la ruta completa a la aplicación XMLUI sería _http://localhost:8080/xmlui_cic_.
 
-##### (11) Crear una cuenta de administrador DSpace inicial
+#### Crear una cuenta de administrador DSpace inicial
 ```bash
 ~$ [dspace]/bin/dspace create-administrator
 ```
