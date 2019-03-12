@@ -157,10 +157,19 @@ El directorio de instalación de DSpace contendrá todo el código de DSpace ya 
 ~$ cd [dspace-source]
 ~$ mkdir install
 ```
+#####Editar archivo de configuración
 
-##### Crear y configurar el archivo **local.cfg**
+Las configuraciones en DSpace 5 y 6 establecen sus configuraciones en archivos diferentes. En estos archivos se colocan todas las configuraciones propias de la instancia actual de DSpace, por ejemplo: los datos de conexión a la base de datos, la dirección donde levantaremos DSpace, la configuración del servidor de correo para enviar correos desde la aplicación, etc. 
 
-En este archivo se colocan todas las configuraciones propias de la instancia actual de DSpace, por ejemplo: los datos de conexión a la base de datos, la dirección donde levantaremos DSpace, la configuración del servidor de correo para enviar correos desde la aplicación, etc. Este archivo no se encuentra versionado, por lo que para crearlo debemos hacer los siguiente:
+###### Archivo de configuración en DSpace 5
+
+Configurar todas las variables de éste archivo, que se encuentra en _[dspace-source]/build.properties_.
+Para una mejor referencia ir a la [Wiki de DSpace](https://wiki.duraspace.org/display/DSDOC5x/Configuration+Reference#ConfigurationReference-Thebuild.propertiesConfigurationPropertiesFile).
+
+
+###### Archivo de configuración en DSpace 6
+
+Se debe crear y configurar el archivo **local.cfg**. Este archivo no se encuentra versionado, por lo que para crearlo debemos hacer los siguiente:
 ```bash
 cd [dspace-source]
 cp local.cfg.EXAMPLE local.cfg
@@ -174,6 +183,11 @@ Ahora se prosigue construir el instalador de DSpace. Simplemente se ejecutan los
 
 ```bash
 ~$ cd [dspace-source]
+~$ mvn clean package 
+```
+En caso de querer utilizar el tema Mirage2 (disponible para la versión 6 de DSpace) será necesario ejecutar mvn  con un conjunto de parámetros adicional:
+
+```bash
 ~$ mvn clean package -Dmirage2.on=true -Dmirage2.deps.included=false -P mirage2_dev
 ```
 
@@ -207,6 +221,9 @@ Para eliminar estos directorios de backup ejecutar:
 cd [dspace-src]/dspace/target/dspace-installer
 ant clean_backups
 ```
+#### Recompilar código mediante `mvn`
+
+Para hacer visible cualquier cambio realizado sobre el proyecto DSpace que vayamos realizando durante el desarrollo, es necesario recompilar el código.
 
 ## IDE
 
