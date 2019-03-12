@@ -225,6 +225,16 @@ ant clean_backups
 
 Para hacer visible cualquier cambio realizado sobre el proyecto DSpace que vayamos realizando durante el desarrollo, es necesario recompilar el código.
 
+
+##### Importar metadatos a la registry
+
+Algunos repositorios, como CIC-Digital, definen algunos metadatos que no vienen con los instalados por defecto por DSpace. Es por eso que es necesario importarlos luego de la instalación de la aplicación, y así evitar futuros errores en la aplicación. Para importarlos, hay que ejecutar lo siguiente:
+``` bash
+~$ cd [dspace]/bin
+~$ ./dspace registry-loader -metadata ../config/registries/cic-types.xml
+```
+
+
 ## IDE
 
 El entorno de desarrollo es una de las cuestiones más importantes a considerar cuando se trabaja, ya que puede facilitarnos mucho las tareas de desarrollo, testing y colaboración.
