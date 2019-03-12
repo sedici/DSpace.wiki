@@ -234,6 +234,70 @@ Algunos repositorios, como CIC-Digital, definen algunos metadatos que no vienen 
 ~$ ./dspace registry-loader -metadata ../config/registries/cic-types.xml
 ```
 
+##### Configurar Tomcat
+
+Al instalar DSpace, hay que configurar Tomcat para que levante las aplicaciones (DSpace, xoai, Solr, sword, lni, etc). Añadir dichas configuraciones en _[tomcat]/conf/Catalina/localhost_; cada configuración debe ser un archivo XML independiente. Leer la [documentación relacionada](https://tomcat.apache.org/tomcat-8.0-doc/config/context.html#Defining_a_context) en Apache Tomcat para mas información.
+
+P.e.: para levantar DSpace crear el siguente XML (llamado p.e. _dspace.xml_):
+```xml
+    <?xml version='1.0'?>
+    <Context path="/${context_name}" docBase="[dspace]/webapps/xmlui"/>
+```
+
+P.e: para levantar SOLR
+```xml
+<?xml version='1.0'?>
+<Context
+    path="/${context_name}" /* Cualquiera que querramos para acceder a SOLR*/
+    docBase="[dspace]/webapps/solr"/>
+```
+
+El **_context_name_** corresponde a la ruta luego de la dirección del servidor. P.e. si el nombre de contexto es _xmlui_cic_, entonces la ruta completa a la aplicación XMLUI sería _http://localhost:8080/xmlui_cic_.
+
+##### (11) Crear una cuenta de administrador DSpace inicial
+```bash
+~$ [dspace]/bin/dspace create-administrator
+```
+
+---------------------
+### Configuraciones especiales en Tomcat
+
+Cuando instalamos Tomcat como un paquete del sistema, es necesario realizar un par de configuraciones previas a utilizar DSpace. Para mśa información leer [Configuración por defecto en Tomcat](https://github.com/SEDICI/DSpace/wiki/Configuraci%C3%B3n-por-defecto-en-Tomcat).
+
+---------------------
+
+### Algunas Configuraciones GIT
+Las siguientes son algunas configuraciones de nuestro repositorio git que pueden servirnos para tener un mejor esquema de trabajo.
+
+##### user.name y user.email
+Configura el nombre de usuario y tu email para que git asocie automáticamente los commits realizados con el  usuario configurado.
+```bash
+~$ cd [dspace-source]
+~$ git config --local user.name <your_name>
+~$ git config --local user.email <your_email>
+```
+
+##### push.default
+Configurar git para asegurarnos que cada vez que se realice un <code>git push</code> se envíen los cambios relativos a la rama actual, y no a todas las ramas del repositorio (comportamiento implícito en las primeras versiones de git).
+```bash
+~$ cd [dspace-source]
+~$ git config --local push.default simple
+```
+
+##### core.editor
+Con esta configuración podremos decirle a git que cada vez que vaya a escribir el mensaje de un <code>git commit</code>, nos habra un editor de consola de nuestra preferencia. Por defecto usa _vi_. Si queremos cambiar el editor a _nano_, ejecutamos lo siguiente:
+```bash
+~$ cd [dspace-source]
+~$ git config --local core.editor nano
+``` 
+##### branch.master.rebase
+Para favorecer un ambiente de trabajo ordenado, vamos a configurar nuestro repositorio local para que siempre que hagamos un <code>git pull</code> se realice un <code>git rebase</code> automáticamente. De esta manera, git tratará de hacer un _rebase_ de nuestros commits locales sobre los commits recientemente traídos por el _pull_. ([Fuente](http://viget.com/extend/only-you-can-prevent-git-merge-commits)).
+
+```bash
+~$ cd [dspace-source]
+~$ git config --local branch.master.rebase true
+```
+Ejecutando este comando git modificamos la configuración local en [dspace-source]/git/config.
 
 ## IDE
 
