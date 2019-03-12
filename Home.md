@@ -52,21 +52,21 @@ Para leer más sobre las funcionalidades soportadas por DSpace, leerel capítulo
   * IDE
   * Deploy
 * Aplicaciones
-** "XMLUI":https://github.com/sedici/DSpace/wiki/XMLUI
-*** "Mirage2":https://github.com/sedici/DSpace/wiki/Mirage2
-** "OAI":https://github.com/sedici/DSpace/wiki/OAI
-** "Solr":https://github.com/sedici/DSpace/wiki/Solr
-** Otras: JSPUI, Sword, Rest...
+  * [XMLUI](https://github.com/sedici/DSpace/wiki/XMLUI)
+    * [Mirage2](https://github.com/sedici/DSpace/wiki/Mirage2)
+  * [OAI](https://github.com/sedici/DSpace/wiki/OAI)
+  * [Solr](https://github.com/sedici/DSpace/wiki/Solr)
+  * Otras: JSPUI, Sword, Rest...
 * Módulos principales
-** "Google Analytics":https://github.com/sedici/DSpace/wiki/Estadísticas#google-analytics
-** "Estadísticas":https://github.com/sedici/DSpace/wiki/Estad%C3%ADsticas
-**** "Solr Statistics":https://github.com/sedici/DSpace/wiki/Estadísticas#estadisticas-de-solr
-*** "Discovery":https://github.com/sedici/DSpace/wiki/Discovery
-*** "Embargo":https://github.com/sedici/DSpace/wiki/Embargo
-*** "Authority Management":https://github.com/sedici/DSpace/wiki/Authority-Management
-*** "i18n":https://github.com/sedici/DSpace/wiki/Internacionalización-(i18n)
-*** "Authorization: grupos, usuarios y permisos":https://github.com/sedici/DSpace/wiki/Grupos-en-DSpace
-*** "Submission y Workflow":https://github.com/sedici/DSpace/wiki/Submission-y-Workflow
+  * [Google Analytics](https://github.com/sedici/DSpace/wiki/Estadísticas#google-analytics)
+  * [Estadísticas](https://github.com/sedici/DSpace/wiki/Estad%C3%ADsticas)
+  * [Solr Statistics](https://github.com/sedici/DSpace/wiki/Estadísticas#estadisticas-de-solr)
+  * [Discovery](https://github.com/sedici/DSpace/wiki/Discovery)
+  * [Embargo](https://github.com/sedici/DSpace/wiki/Embargo)
+  * [Authority Management](https://github.com/sedici/DSpace/wiki/Authority-Management)
+  * [i18n](https://github.com/sedici/DSpace/wiki/Internacionalización-(i18n))
+  * [Authorization: grupos, usuarios y permisos](https://github.com/sedici/DSpace/wiki/Grupos-en-DSpace)
+  * [Submission y Workflow](https://github.com/sedici/DSpace/wiki/Submission-y-Workflow)
 * [Configuración del servidor de producción](https://github.com/sedici/DSpace/wiki/Configuraci%C3%B3n-del-servidor-de-producci%C3%B3n)
   * Cronjobs
   * Rotación de logs
