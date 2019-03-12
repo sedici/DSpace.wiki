@@ -59,8 +59,8 @@ Para leer más sobre las funcionalidades soportadas por DSpace, leerel capítulo
   * Otras: JSPUI, Sword, Rest...
 * Módulos principales
   * [Google Analytics](https://github.com/sedici/DSpace/wiki/Estadísticas#google-analytics)
-  * [Estadísticas](https://github.com/sedici/DSpace/wiki/Estad%C3%ADsticas)
-  * [Solr Statistics](https://github.com/sedici/DSpace/wiki/Estadísticas#estadisticas-de-solr)
+  * Estadísticas (TODO)
+    * Solr Statistics
   * [Discovery](https://github.com/sedici/DSpace/wiki/Discovery)
   * [Embargo](https://github.com/sedici/DSpace/wiki/Embargo)
   * [Authority Management](https://github.com/sedici/DSpace/wiki/Authority-Management)
