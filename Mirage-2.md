@@ -1,5 +1,3 @@
-# Mirage2
-
 Mirage2 es uno de los estilos visuales más modernos que ofrece el frontend de DSpace 6. Para instalarlo hay que seguir una serie de pasos.
 
 #### Dependencias
