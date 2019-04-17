@@ -65,7 +65,7 @@ mvn clean package -Dmirage2.on=true -Dmirage2.deps.included=false -P mirage2_dev
 ```
 El profile **mirage2_dev** sólo es utilizado para nuestro entorno de desarrollo y **NO debe ejecutarse** este profile en un entorno de producción (es decir, hay que *quitarle* el -P).
 
-La documentacion completa se encuentra en https://github.com/DSpace/DSpace/tree/master/dspace-xmlui-mirage2#introduction.
+La documentacion completa se encuentra en https://github.com/DSpace/DSpace/tree/dspace-6_x/dspace-xmlui-mirage2#introduction.
 
 > Si hay problemas en ésta etapa (puede ser que salte [esta excepción maven](https://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException)), puede llegar a ser que maven NO está usando la JDK correcta (aunque cuando se ejecute <code>java -version</code> si se indique la versión correcta). En Dspace v6 se necesita instalar la *Java JDK 7* cómo requerimiento mínimo.
 Si se tiene un problema similar al de éste [enlace](http://stackoverflow.com/questions/13752519/how-to-change-maven-java-home), ejecutar la siguiente linea:
