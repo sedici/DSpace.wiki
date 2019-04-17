@@ -22,7 +22,7 @@ Ruby
 > **El usuario utilizado durante la instalación tiene que pertenecer al grupo `sudoer`**. Este es un requerimiento para poder instalar `rvm`.
 
 #### Instalación de dependencias
-*  ```curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.31.7/install.sh | bash```
+*  ```curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.34.0/install.sh | bash```
 * Cerrar y abrir nuevamente la terminal
 * ```nvm install --lts=boron && nvm alias default lts/boron```
 
