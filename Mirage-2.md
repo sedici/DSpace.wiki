@@ -41,14 +41,14 @@ ejecutar: ```nvm use --delete-prefix v6.10.0```. La v6.10.0 corresponde a una ve
 
 **NOTA**: *es necesario ejecutar este comando con un usuario que pertenezca a `sudoers` debido a que durante la instalación necesita instalar algunas dependencias en el sistema para que `rvm` se instale correctamente. (P.e. aparecerá un mensaje como el siguiente :`Installing required packages: gawk, g++, gcc, make, libc6-dev, libreadline6-dev, zlib1g-dev, libssl-dev, libyaml-dev, libsqlite3-dev, sqlite3, autoconf, libgmp-dev, libgdbm-dev, libncurses5-dev, automake, libtool, bison, pkg-config, libffi-dev`).*
 
+> Si aparece el siguiente [error durante la instalación de Ruby](https://github.com/rvm/rvm/issues/2253#issue-20573077):
+```RVM was not able to detect your system ...```, entonces luego de la instalación de RVM probar de ejecutar `source ~/.rvm/scripts/rvm`, y agregar el usuario actual al grupo `rvm`. Ahora probar nuevamente la instalación de ruby con `rvm install <versión_ruby>`.
+
 * Cerrar la termina actual, volver a abrila y ejecutar ```rvm list```. Fijarse que versión de ruby aparece en el output (p.e. imagenemos que diga **ext-ruby-2.2.5-p319**).
 *  Ejecutar el comando ```rvm --default use $ruby_version``` (donde dice ```$ruby_version``` habria que poner la version de ruby que en el paso anterior nos salió en el output).
 
 > Si aparece el siguiente eror:
 ```RVM is not a function, selecting rubies with 'rvm use ...' will not work.```, configurar la terminal previamente como una "Login Shell" (fijarse en https://rvm.io/integration/gnome-terminal). Luego ejecutar el paso anterior nuevamente.
-
-> Si aparece el siguiente error:
-```RVM was not able to detect your system ...``` durante la [instalación de Ruby](https://github.com/rvm/rvm/issues/2253#issue-20573077), entonces luego de la instalación de RVM probar de ejecutar `source ~/.rvm/scripts/rvm`. Ahora probar nuevamente la instalación de ruby con `rvm install ...`.
 
 * ```gem install sass -v 3.3.14 && gem install compass -v 1.0.1```
 
