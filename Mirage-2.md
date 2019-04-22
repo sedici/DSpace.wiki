@@ -47,6 +47,9 @@ ejecutar: ```nvm use --delete-prefix v6.10.0```. La v6.10.0 corresponde a una ve
 > Si aparece el siguiente eror:
 ```RVM is not a function, selecting rubies with 'rvm use ...' will not work.```, configurar la terminal previamente como una "Login Shell" (fijarse en https://rvm.io/integration/gnome-terminal). Luego ejecutar el paso anterior nuevamente.
 
+> Si aparece el siguiente error:
+```RVM was not able to detect your system ...``` durante la [instalación de Ruby](https://github.com/rvm/rvm/issues/2253#issue-20573077), entonces luego de la instalación de RVM probar de ejecutar `source ~/.rvm/scripts/rvm`. Ahora probar nuevamente la instalación de ruby con `rvm install ...`.
+
 * ```gem install sass -v 3.3.14 && gem install compass -v 1.0.1```
 
 #### Instalación de Mirage2
