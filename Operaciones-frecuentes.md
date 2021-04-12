@@ -33,6 +33,8 @@
 ### [OAI](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#oai)
  * [Mapear un nuevo metadato](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
  * [Revisar los datos que estan siendo indexados en el core OAI de solr](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#uso-del-prefix-oai)
+ * [Agregar un nuevo formato](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#agregar-un-formato-en-oai)
+ * [Agregar un nuevo contexto] (https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#agregar-un-contexto-en-oai)
  * [Agregar o modificar un nuevo tipo documento para OAI](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-documento-para-oai)
  * [Validar perfil de metadatos ante el SNRD](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#validar-perfil-de-metadatos-ante-el-snrd)
 
@@ -1062,6 +1064,56 @@ Ejemplo donde se mapea un campo `` dc.type ``(formateado para driver) con `` dc:
 		</oai_dc:dc>
 	</xsl:template>
 </xsl:stylesheet>
+```
+
+#### Agregar un formato en OAI
+
+Para agregar un nuevo formato en OAI es necesario agregar en en **[dspace]/config/crosswalks/oai/metadataFormats** el siguiente bloque de código.
+
+```xml
+<Format id="[IDENTIFICADOR]">
+  <Prefix>[PREFIJO]</Prefix>
+  <XSLT>metadataFormats/[XSLT]</XSLT>
+  <Namespace>[NAMESPACE]</Namespace>
+  <SchemaLocation>[SCHEMA_LOCATION]</SchemaLocation>
+</Format>
+```
+
+| Parametro  | Descripción |
+| ------------- | ------------- |
+| IDENTIFICADOR  | El identificador utilizado en el contexto de las configuraciones para referenciar un formato específico |
+| PREFIJO  | Prefijo usado en en la interface OAI |
+| NAMESPACE  | XML Namespace del schema creado |
+| SCHEMA_LOCATION  | URI del XSD del schema  |
+
+**Ejemplo:**
+
+```xml
+        <Format id="xoai">
+            <Prefix>xoai</Prefix>
+            <XSLT>metadataFormats/xoai.xsl</XSLT>
+            <Namespace>http://www.lyncode.com/xoai</Namespace>
+            <SchemaLocation>http://www.lyncode.com/schemas/xoai.xsd</SchemaLocation>
+        </Format>
+```
+
+#### Agregar un contexto en OAI
+
+Para agregar un nuevo contexto en OAI (p.e.el contexto 'snrd') es necesario agregar en el archivo **[dspace]/config/crosswalks/oai/xoai.xml**
+lo siguiente:
+```xml
+
+<Context baseurl="snrd" name="srnd context">
+    <Transformer ref="snrdTransformer"/>
+    <Filter ref="snrdFilter"/>
+    <Set ref="snrdSet"/>
+    <Format ref="oaidc"/>
+    <Format ref="xoai"/>
+    	
+    <Description>
+    	This context complies with SNRD rules.
+    </Description>
+</Context>
 ```
 
 ### Validar perfil de metadatos ante el SNRD
