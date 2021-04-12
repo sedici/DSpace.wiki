@@ -301,37 +301,6 @@ Los archivos de log de handle se encuentran en:
     [dspace]/log/handle-server.log
     [dspace]/log/handle-plugin.log
 
-## Actualizar aplicación
-
-Existe un script de actualización automática de la aplicación, ubicado en [`$[DSPACE_SRC_DIR]/build.sh`](https://github.com/sedici/DSpace/blob/master/build.sh). Sólo requiere la clave del usuario cada vez que se ejecuta (debido al apagado e reinicio de servidor Tomcat que debe ejecutarse mediante `sudo`).
-
-```bash
-##########################
-#USO: ./build.sh {dev|prod}
-#
-#MODOS DE EJECUCIÓN
-#    dev [DESARROLLO]: se compila el proyecto utilizando el profile de desarrollo (development) de Mirage2, y además se ejecutan backups de la base de datos y archivos de configuración del directorio de instalación. En este modo, los archivos CSS y Javascript generados por Mirage2 no pasan por un proceso de 'minification'.
-#    prod [PRODUCCIÓN]: en este modo, todos los archivos CSS y Javascript generados por Mirage2 pasaron por una 'minification'.
-#
-# VARIABLES CONFIGURABLES --> El script cuenta con algunas variables dependientes del entorno de ejecución, por lo que conviene editarlas antes de ejecutarlo...
-# IMPORTANTE --> El script debe ejecutarse configurando la consola como "Login Shell", sino fallará la compilación de Mirage2... Para ésto, ejecutar /bin/bash --login antes de ejecutar el script, ó ejecutar el script de la siguiente forma: /bin/bash --login -c "./build.sh {dev|prod}".
-##########################
-```
-
-Para la actualización del entorno de producción solo bastaría con ejecutar
-```bash
-/bin/bash --login
-./build.sh prod
-```
-
-El script en modo producción realiza lo siguiente:
-  * Backups de base de datos y archivos de configuración [dspace]/config.
-  * Actualización de código fuente desde github.
-  * Apagado e Inicio de Tomcat
-  * Compilación e instalación de las apps.
-    * Compilación de Mirage2 en modo producción (minificación de archivos .js y .css).
-  * Borrado de antiguos directorios de backups.
-
 ## Revisión de logs
 
 * DSpace log:
