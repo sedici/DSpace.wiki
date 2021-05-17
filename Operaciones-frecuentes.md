@@ -81,7 +81,7 @@ Existen situaciones donde será necesario agregar un nuevo metadato al repositor
 
 #### 1. Agregar el metadato a registries.
 
- 1. Agregar todos los metadatos propios de la instancia de DSpace actual en [`config/registries/sedici-types.xml`](https://github.com/sedici/DSpace/blob/sedici-5.8/dspace/config/registries/sedici-metadata.xml)
+ 1. Agregar todos los metadatos propios de la instancia de DSpace actual en [`config/registries/sedici-metadata.xml`](https://github.com/sedici/DSpace/blob/sedici-5.8/dspace/config/registries/sedici-metadata.xml)
 
  2. Si se trata de un schema nuevo, agregar los datos del mismo en una etiqueta `<dc-schema>` similar al siguiente fragmento de XML:
     ```xml
