@@ -156,6 +156,17 @@ Ver [Páginas de un item](https://github.com/sedici/DSpace/wiki/Operaciones-frec
 
 Ver [Mapear un nuevo metadato](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
 
+#### 6. Agregar el metadato a la base de datos
+
+* Loguearse en DSpace como un administrador del sitio
+* Acceder a la opción @Formato de Metadatos@ del menú de administración
+* Si el schema a utilizar no existe, crearlo en esta pantalla
+* Seleccionar el schema a utilizar (haciendo click en su nombre)
+* _Verificar que el metadato a ingresar no exista previamente en la base de datos_
+* En el primer formulario que aparece (@Añadir nuevos campos de metadatos@) ingresar el nombre del elemento y el calificador, y en lo posible un nota descriptiva del metadato (su motivación y dominio)
+* Click sobre el boton @Añadir un nuevo campo de metadato@
+* Verificar que el nuevo metadato se encuentre cargado en el listado
+
 ### Eliminar un metadato
 
 > **ADVERTENCIA IMPORTANTE**: antes de realizar cualquier acción es importante hacer un _BACKUP_ de la base de datos!!!!!!
