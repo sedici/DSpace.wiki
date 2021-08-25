@@ -34,7 +34,7 @@
  * [Mapear un nuevo metadato](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#mapear-un-nuevo-metadato)
  * [Revisar los datos que estan siendo indexados en el core OAI de solr](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#uso-del-prefix-oai)
  * [Agregar un nuevo formato](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#agregar-un-formato-en-oai)
- * [Agregar un nuevo contexto] (https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#agregar-un-contexto-en-oai)
+ * [Agregar un nuevo contexto](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#agregar-un-contexto-en-oai)
  * [Agregar o modificar un nuevo tipo documento para OAI](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#agregar-un-nuevo-tipo-documento-para-oai)
  * [Validar perfil de metadatos ante el SNRD](https://github.com/sedici/DSpace/wiki/Operaciones-frecuentes#validar-perfil-de-metadatos-ante-el-snrd)
 
