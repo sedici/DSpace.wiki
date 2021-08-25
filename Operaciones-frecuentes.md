@@ -980,11 +980,11 @@ Ejemplo:
 
     http://sedici.unlp.edu.ar/oai/snrd?verb=ListRecords&metadataPrefix=xoai
 
-### Agregar un nuevo tipo documento para OAI
+### Ejemplo para exponer un nuevo tipo de documento en OAI
 
-Para agregar un nuevo tipo de documento a OAI, modificar el archivo [xoai.xml](https://github.com/sedici/DSpace/blob/master/dspace/config/crosswalks/oai/xoai.xml)
+Para exponer un nuevo tipo de documento a OAI, modificar el archivo [xoai.xml](https://github.com/sedici/DSpace/blob/master/dspace/config/crosswalks/oai/xoai.xml)
 
-Ejemplo de mapeo del campo dc.type para SNRD:
+Primero filtrar en el filtro correspondiente el campo dc.type a exponer. En este caso se lo expondra en el contexto dedicado al SNRD:
 
 ```xml
 <CustomCondition id="snrdDocumentsubtypeFilter">
@@ -1048,9 +1048,9 @@ Ejemplo donde el metadato dc.type se formatea para driver y para snrd:
 	</xsl:template>
 
 ```
-Una vez transformado los metadatos necesarios, se mapean los campos.
+Una vez transformado los metadatos necesarios, se mapean los campos a través de los formats.
 
-Ejemplo donde se mapea un campo `` dc.type ``(formateado para driver) con `` dc:type `` en `` cic_oai_dc.xsl ``:
+Ejemplo donde se mapea un campo `` dc.type ``(formateado para driver) a `` dc:type `` en `` cic_oai_dc.xsl ``:
 
 ```xml
 <xsl:stylesheet
